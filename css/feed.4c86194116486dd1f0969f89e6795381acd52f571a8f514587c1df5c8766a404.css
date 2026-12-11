@@ -1,0 +1,21 @@
+/* How the blog's feed (/blog/index.xml) looks when somebody opens it in a browser instead of a feed reader:
+   a short explanation and the list of posts, in the site's colours. Feed readers ignore this file. */
+rss{display:block;margin:0;padding:2.5rem 1.25rem 4rem;min-height:100vh;box-sizing:border-box;color-scheme:light dark;background:#fbf4e4;color:#2d2b3f;font:1.15rem/1.6 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",P052,Georgia,serif}
+channel{display:block;max-width:40rem;margin:0 auto}
+channel > *{display:none}
+channel > title{display:block;font-size:2.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+channel > title::after{content:" \2014  the blog\2019s feed";font-weight:500;font-style:italic;color:#b23e68}
+channel > description{display:block;margin-top:.6rem;color:#5a5770}
+channel > description::after{content:"This page is meant for feed readers. To follow the blog, copy this page\2019s address into the feed reader of your choice.";display:block;margin:1rem 0 1.5rem;padding:.6rem .9rem;border-left:3px solid #e88aa6;border-radius:0 8px 10px 0;background:rgba(240,150,178,.42);color:#2d2b3f}
+item{display:flex;flex-direction:column;padding:1rem 0;border-top:1.5px dashed rgba(45,43,63,.24)}
+item > *{display:none}
+item > pubDate{display:block;order:-1;font:.78rem/1.4 ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#5a5770}
+item > title{display:block;font-size:1.3em;font-weight:600;line-height:1.25}
+item > link{display:block;font-size:.85em;color:#b23e68;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){
+  rss{background:#18202f;color:#efe8d6}
+  channel > title::after,item > link{color:#f7adc4}
+  channel > description,item > pubDate{color:#b9b6c8}
+  channel > description::after{border-color:#f29bb6;background:rgba(242,155,182,.3);color:#efe8d6}
+  item{border-color:rgba(239,232,214,.26)}
+}
