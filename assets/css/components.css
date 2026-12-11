@@ -1,0 +1,133 @@
+/* ---------- hero ---------- */
+.hero{display:grid;gap:1.5rem 2rem;align-items:center}
+@media (min-width:44rem){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.cta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0}
+.pondfig{position:relative;margin:0;justify-self:center;width:min(100%,21rem);text-align:center}
+.axo{display:block;cursor:pointer;border-radius:1.2rem;-webkit-tap-highlight-color:transparent}
+.axo svg{display:block;width:100%;height:auto;overflow:visible}
+#axoBoop:focus-visible + .axo{outline:3px solid var(--pink-deep);outline-offset:4px}
+.blub{margin:.2rem 0 0;min-height:1.5em;font-style:italic;font-size:.9rem;color:var(--soft)}
+.blub .yes{display:none;color:var(--pink-deep)}
+#axoBoop:checked ~ .blub .yes{display:inline}
+#axoBoop:checked ~ .blub .no{display:none}
+
+/* the axolotl drawing */
+.frond{fill:none;stroke:var(--pink);stroke-width:12;stroke-dasharray:2 4.5}
+.stalk{fill:none;stroke:var(--pink-deep);stroke-width:2.4;stroke-linecap:round}
+.skin{fill:var(--axo-fill);stroke:var(--axo-line);stroke-width:2.4;stroke-linejoin:round}
+.blush{fill:#e2648c;opacity:.32}
+.eyes circle{fill:var(--axo-line)} .eyes .glint{fill:#fff}
+.eyes{transform-box:fill-box;transform-origin:center}
+.mouth{fill:none;stroke:var(--axo-line);stroke-width:2.2;stroke-linecap:round}
+.mouth-o{display:none;fill:#b23e68;stroke:var(--axo-line);stroke-width:1.8}
+.water{fill:var(--water)}
+.waterline{fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round}
+.tube-o{fill:none;stroke:var(--axo-line);stroke-width:11;stroke-linecap:round}
+.tube-i{fill:none;stroke:var(--axo-fill);stroke-width:6.5;stroke-linecap:round}
+.fingers{fill:none;stroke:var(--pink-deep);stroke-width:2.2;stroke-linecap:round}
+.gills-l{transform-origin:62px 90px} .gills-r{transform-origin:178px 90px}
+.arm{transform-origin:146px 148px;transform:rotate(55deg)}
+.axo:hover .arm,#axoBoop:focus-visible + .axo .arm,#axoBoop:checked + .axo .arm{transform:rotate(0deg)}
+.bubbles circle{fill:none;stroke:var(--soft);stroke-width:1.6;opacity:0}
+.stars{fill:#f3d98b;opacity:var(--stars)}
+#axoBoop:checked + .axo .bubbles circle{opacity:1}
+#axoBoop:checked + .axo .blush{opacity:.6}
+#axoBoop:checked + .axo .mouth{display:none}
+#axoBoop:checked + .axo .mouth-o{display:inline}
+
+/* ---------- post listings ---------- */
+.posts{list-style:none;margin:0 0 1.2rem;padding:0;border-top:1.5px dashed var(--line)}
+.post{display:grid;gap:.15rem 1.5rem;padding:1.1rem 0 1.15rem;border-bottom:1.5px dashed var(--line)}
+.post .when,.entry-meta{font:.78rem/1.4 var(--mono);letter-spacing:.02em;color:var(--soft)}
+@media (min-width:36rem){.post{grid-template-columns:6.8rem minmax(0,1fr)} .post .when{padding-top:.5em}}
+.post h3{margin:0;font-size:1.3em;line-height:1.25;font-weight:600}
+.post h3 a{color:inherit;text-decoration:none;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0% .5em}
+.post:hover h3 a,.post h3 a:focus-visible{background-size:100% .5em}
+.post h3 a:active{color:var(--pink-deep)}
+.post p{margin:.3rem 0 0;max-width:58ch;color:var(--soft)}
+.post details{margin-top:.4rem;font-size:.92em}
+.post summary{display:inline-block;padding:.25rem 0;list-style:none;cursor:pointer;font-style:italic;color:var(--green)}
+.post summary::-webkit-details-marker{display:none}
+/* the little triangle is decoration: the second "content" gives it empty alternative text, so screen readers do not read it out (the first is for browsers that do not know that syntax) */
+.post summary::before{content:"\25B8";content:"\25B8" / "";display:inline-block;margin-right:.45em;font-style:normal}
+.post details[open] summary::before{transform:rotate(90deg)}
+.post summary:hover{text-decoration:underline wavy;text-underline-offset:.25em}
+.post .excerpt{margin:.35rem 0 0;padding:.55rem .9rem;border-left:3px solid var(--pink);background:var(--hl);color:var(--ink);border-radius:0 8px 10px 0}
+.year + .year{margin-top:2.2rem}
+.empty{font-style:italic;color:var(--soft)}
+
+/* ---------- projects ---------- */
+/* the radio buttons behind the chips share the chips' grid cell (see .cover in base.css) */
+.filterable{display:grid;grid-template-columns:minmax(0,1fr)}
+.filterable > .cover{position:static;grid-area:1/1}
+.chips{grid-area:1/1}
+.cards{grid-area:2/1}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.4rem}
+.chips i{margin-right:.2rem;font-size:.9em;color:var(--soft)}
+.chips label{padding:.5rem .85rem;font:.8rem/1 var(--mono);border:1.5px solid var(--ink);border-radius:var(--wobbly);background:var(--card);cursor:pointer;-webkit-user-select:none;user-select:none}
+.chips label:hover{background:var(--hl)}
+.chips label:active{transform:translateY(1px) scale(.95)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:1.5rem;list-style:none;margin:0;padding:0}
+.cards.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.5rem),1fr))}
+.card{position:relative;padding:1.35rem 1.3rem 1.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+.card:hover,.card:focus-within{transform:translateY(-4px)}
+.card:active{transform:translateY(-1px) scale(.985)}
+/* a card's title is an h3 under the home page's "Projects" heading and an h2 on the Projects page: same look */
+.card h2,.card h3{margin:0 0 .45rem;font:600 1rem/1.3 var(--mono);letter-spacing:normal}
+.card h2 a,.card h3 a{color:var(--pink-deep);text-decoration:none}
+.card h2 a::after,.card h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card:hover h2 a,.card:hover h3 a{text-decoration:underline wavy;text-underline-offset:.25em}
+.card h2 a:focus-visible,.card h3 a:focus-visible{outline:none}
+.card h2 a:focus-visible::after,.card h3 a:focus-visible::after{outline:3px solid var(--pink-deep);outline-offset:3px}
+.card p{margin:0 0 .9rem;font-size:.95em;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.3rem .55rem;font:.72rem/1 var(--mono);border:1px dashed var(--green);border-radius:999px;color:var(--green);background:var(--card)}
+
+/* ---------- about / socials ---------- */
+/* the About text (the same Markdown as the About page) sits in a .prose box, so its links and code look as they do there */
+.about .prose{margin-bottom:1.3rem}
+.about p{max-width:56ch}
+.socials{display:flex;flex-wrap:wrap;gap:.9rem 1rem;list-style:none;margin:0;padding:0}
+.socials a{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem 1rem .5rem .65rem;color:inherit;text-decoration:none;border:1.5px solid var(--ink);border-radius:var(--wobbly);background:var(--card);box-shadow:3px 3px 0 var(--pink)}
+.socials li:nth-child(even) a{box-shadow:3px 3px 0 var(--green)}
+.socials a:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--pink)}
+.socials li:nth-child(even) a:hover{box-shadow:5px 6px 0 var(--green)}
+.socials li:nth-child(n) a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.socials svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- the 404 page ---------- */
+.lost{text-align:center}
+.lost .lede{margin-inline:auto}
+.lost .pondfig{margin:0 auto 1rem}
+
+/* ---------- motion (only for people who have not asked for less) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .post h3 a{transition:background-size .35s ease-out}
+  .post summary::before{transition:transform .2s}
+  .post details[open] .excerpt{animation:unfold .35s ease-out}
+  .card{transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s,filter .3s}
+  .chips label,.socials a{transition:transform .15s,box-shadow .15s,background-color .2s,color .2s}
+  .socials a:hover svg{animation:wiggle .5s ease-in-out}
+  .bob{animation:bob 5s ease-in-out infinite}
+  .gills-l{animation:sway 4s ease-in-out infinite}
+  .gills-r{animation:sway 4s ease-in-out infinite reverse}
+  .eyes{animation:blink 5.5s infinite}
+  .axo:hover .eyes{animation-duration:1.8s}
+  .arm{transition:transform .3s}
+  .axo:hover .arm,#axoBoop:focus-visible + .axo .arm,#axoBoop:checked + .axo .arm{animation:wave .6s ease-in-out infinite alternate}
+  .stars{transition:opacity .8s}
+  .stars path{animation:2.6s ease-in-out infinite;animation-name:var(--stars-anim)}
+  .stars path:nth-child(2){animation-delay:.9s}
+  .stars path:nth-child(3){animation-delay:1.7s}
+  #axoBoop:checked + .axo .bubbles circle{animation:rise 2.6s ease-in infinite backwards}
+  #axoBoop:checked + .axo .bubbles circle:nth-child(2){animation-delay:.8s}
+  #axoBoop:checked + .axo .bubbles circle:nth-child(3){animation-delay:1.6s}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+  @keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+  @keyframes twinkle{50%{opacity:.25}}
+  @keyframes rise{0%{transform:translateY(28px);opacity:0}30%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+  @keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+  @keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
+}

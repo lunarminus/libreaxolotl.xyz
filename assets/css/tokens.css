@@ -1,0 +1,73 @@
+{{- /*
+  The two ponds. Each palette is written once, here, and the rules below decide which one is showing:
+
+    device asks for light, switch off  -> day
+    device asks for light, switch on   -> night
+    device asks for dark,  switch off  -> night
+    device asks for dark,  switch on   -> day
+
+  Everything that differs between the ponds is a custom property in one of these two lists (colours,
+  the stars, the switch's label and knob, which dot effect runs), so no other rule needs to know which pond is showing.
+
+  On paper it is always the day pond (dark ink on a light page), whatever the device or the switch says:
+  that is why every rule that can choose the night pond is for screens only.
+*/ -}}
+{{- $day := `
+  color-scheme:light;
+  --bg:#fbf4e4; --card:#fffdf6; --ink:#2d2b3f; --soft:#5a5770;
+  --pink:#e88aa6; --pink-deep:#b23e68; --green:#4f7355;
+  --hl:rgba(240,150,178,.42); --dot:rgba(60,70,120,.2); --line:rgba(45,43,63,.24);
+  --water:rgba(110,170,150,.28); --axo-fill:#fbd3de; --axo-line:#2d2b3f;
+  --shadow:0 1px 0 rgba(45,43,63,.06),0 14px 22px -16px rgba(45,43,63,.5);
+  --lit-a:226,100,140; --lit-b:79,115,85; --lit-c:178,62,104; --core:.78; --halo:.2; --swell:.7;
+  --track:#cfe6ee; --knob:#f4c95d; --knob-x:0; --knob-shade:0 0 0 transparent;
+  --stars:0; --stars-anim:none;
+  --day-only:block; --night-only:none;
+  --code-bg:#fffdf6; --code-chip:rgba(45,43,63,.08);
+  --syn-kw:#a8325e; --syn-str:#3f6a47; --syn-com:#5a5770; --syn-num:#8a4b08; --syn-fn:#3b4fa3; --syn-type:#1d6a73;
+  --syn-del:#a12d2d; --syn-del-bg:rgba(161,45,45,.1); --syn-ins-bg:rgba(63,106,71,.13); --syn-mark:rgba(240,150,178,.3);
+` -}}
+{{- $night := `
+  color-scheme:dark;
+  --bg:#18202f; --card:#212b3f; --ink:#efe8d6; --soft:#b9b6c8;
+  --pink:#f29bb6; --pink-deep:#f7adc4; --green:#a9cda4;
+  --hl:rgba(242,155,182,.3); --dot:rgba(200,215,255,.13); --line:rgba(239,232,214,.26);
+  --water:rgba(110,190,180,.22); --axo-fill:#f6bfd0; --axo-line:#3a2740;
+  --shadow:0 14px 24px -14px rgba(0,0,0,.75);
+  --lit-a:242,155,182; --lit-b:169,205,164; --lit-c:243,217,139; --core:.95; --halo:.3; --swell:.72;
+  --track:#2c3a5a; --knob:#f3ecd2; --knob-x:1.3rem; --knob-shade:-.3rem -.12rem 0 #b3afc4;
+  --stars:1; --stars-anim:twinkle;
+  --day-only:none; --night-only:block;
+  --code-bg:#131a27; --code-chip:rgba(239,232,214,.12);
+  --syn-kw:#f7adc4; --syn-str:#a9cda4; --syn-com:#a7a4ba; --syn-num:#f3d98b; --syn-fn:#a9c4ff; --syn-type:#8fd6d2;
+  --syn-del:#ff9c9c; --syn-del-bg:rgba(255,156,156,.13); --syn-ins-bg:rgba(169,205,164,.14); --syn-mark:rgba(242,155,182,.22);
+` -}}
+/* ---------- the two ponds: which palette is showing ---------- */
+:root{ {{- $day | safeCSS -}} }
+@media screen and (prefers-color-scheme:dark){
+  :root{ {{- $night | safeCSS -}} }
+}
+/* The switch in the header swaps the ponds for the page being viewed. It needs :has(); without it the site simply follows the device. */
+@supports selector(:has(*)){
+  @media screen{
+    :root:has(#pondSwitch:checked){ {{- $night | safeCSS -}} }
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root:has(#pondSwitch:checked){ {{- $day | safeCSS -}} }
+  }
+}
+
+/* ---------- things both ponds share ---------- */
+:root{
+  --pad:clamp(1rem,4vw,2.5rem);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",P052,Georgia,serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --wobbly:255px 15px 225px 15px/15px 225px 15px 255px;
+  --wobble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C14 2 24 8 38 5 S62 3 76 6 S102 7 118 3' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cpath d='M0 4 C10 0 20 0 30 4 S50 8 60 4 S80 0 90 4 S110 8 120 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
+  /* a lit dot: bright core, soft halo, drawn in the middle of a 24px grid square */
+  --dot-a:rgba(var(--lit-a),var(--core)) 1.6px,rgba(var(--lit-a),var(--halo)) 2.8px,transparent 7px;
+  --dot-b:rgba(var(--lit-b),var(--core)) 1.6px,rgba(var(--lit-b),var(--halo)) 2.8px,transparent 7px;
+  --dot-c:rgba(var(--lit-c),var(--core)) 1.6px,rgba(var(--lit-c),var(--halo)) 2.8px,transparent 7px;
+  --dot-mask:radial-gradient(circle,#000 1.6px,rgba(0,0,0,var(--halo)) 2.8px,transparent 7px) 0 0/24px 24px;
+}

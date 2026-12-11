@@ -1,0 +1,96 @@
+/* ---------- page ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 clamp(1.05rem,.98rem + .3vw,1.2rem)/1.65 var(--serif);overflow-wrap:break-word}
+
+/* visually hidden, still there for screen readers and the keyboard */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* an unseen checkbox or radio button laid over the whole of the thing its label draws (the axolotl, the row of filter chips).
+   It is as big as what it controls, so when a click on the label gives it the focus the browser has no reason to scroll the page to it. */
+.cover{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.defs{position:absolute;width:0;height:0}
+.skip{position:absolute;left:1rem;top:-4rem;padding:.5rem .9rem;background:var(--ink);color:var(--bg);border-radius:6px;z-index:5}
+.skip:focus{top:.75rem}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink-deep);outline-offset:3px;border-radius:4px}
+/* one centred column: header, main and footer all share its left and right edges */
+.wrap{max-width:56rem;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+/* on a short page the footer still sits at the bottom of the window */
+main{flex:1 0 auto;padding-bottom:2rem}
+
+/* ---------- header ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-block:1.2rem .9rem}
+.logo{display:inline-flex;align-items:center;gap:.5rem;margin-right:auto;font-size:clamp(1.3rem,1.1rem + 1vw,1.6rem);font-weight:700;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.logo svg{width:3.1rem;height:auto;flex:none}
+.logo em{color:var(--pink-deep);font-weight:500}
+nav ul{display:flex;gap:clamp(1rem,3.5vw,1.7rem);list-style:none;margin:0;padding:0}
+.top nav a{position:relative;display:inline-block;padding:.4rem .1rem;color:inherit;text-decoration:none}
+.top nav a::after,h2 span::after{
+  content:"";position:absolute;left:-3%;right:-3%;bottom:-.05em;height:.42em;background:var(--pink);
+  -webkit-mask:var(--wobble) center/100% 100% no-repeat;mask:var(--wobble) center/100% 100% no-repeat;
+}
+.top nav a::after{transform:scaleX(0);transform-origin:left center}
+.top nav a:hover::after,.top nav a:focus-visible::after,.top nav a[aria-current]::after{transform:scaleX(1)}
+.top nav a:active{transform:translateY(1px)}
+
+/* the day pond / night pond switch: only shown where it can work (see tokens.css) */
+.pond-toggle{display:none;position:relative;align-items:center;gap:.55rem;padding:.3rem 0;cursor:pointer;font-size:.85rem;font-style:italic;color:var(--soft);-webkit-user-select:none;user-select:none;border-radius:1rem}
+@supports selector(:has(*)){
+  .pond-toggle{display:inline-flex}
+  .pond-toggle:has(:focus-visible){outline:3px solid var(--pink-deep);outline-offset:4px}
+}
+.track{position:relative;flex:none;width:3rem;height:1.6rem;border:1.5px solid var(--ink);border-radius:1rem 1.2rem 1rem 1.3rem/1.2rem 1rem 1.3rem 1rem;background:var(--track)}
+.knob{position:absolute;top:50%;left:.2rem;width:1.1rem;height:1.1rem;margin-top:-.55rem;border:1.5px solid #2d2b3f;border-radius:50%;background:var(--knob);transform:translateX(var(--knob-x));box-shadow:inset var(--knob-shade)}
+.t-day{display:var(--day-only)}
+.t-night{display:var(--night-only)}
+.pond-toggle:active .knob{scale:.88}
+@media (max-width:47.99rem){.pond-toggle{order:2} .top nav{order:3;flex-basis:100%}}
+/* on the narrowest screens the words go, but stay readable to screen readers */
+@media (max-width:26rem){.pond-toggle .txt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* ---------- sections ---------- */
+.row{padding-block:clamp(1.6rem,4vw,2.9rem);scroll-margin-top:1rem}
+h1,h2,h3,h4{text-wrap:balance}
+h1{margin:0 0 1rem;font-size:clamp(2.2rem,1.4rem + 4.2vw,4.1rem);line-height:1.05;letter-spacing:-.02em}
+h1 em{white-space:nowrap;font-style:italic;font-weight:500;padding:0 .1em;border-radius:.2em;background:linear-gradient(transparent 58%,var(--hl) 58% 92%,transparent 92%)}
+h2{margin:0 0 1.1rem;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.1rem);line-height:1.15;letter-spacing:-.01em}
+h2 span{position:relative;display:inline-block;padding-bottom:.18em}
+.row:target h2 span{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 55%/100% .62em}
+.ink-link{color:var(--pink-deep);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:.28em}
+.ink-link:hover{text-decoration-thickness:2px}
+.ink-link:active{color:var(--ink)}
+/* the title block of every page that is not the home page */
+.page-head h1{font-size:clamp(2rem,1.5rem + 2.6vw,3.1rem);line-height:1.1}
+.page-head .lede{max-width:44ch}
+.lede{margin:0 0 1.3rem;max-width:36ch;font-size:1.15em;line-height:1.5;color:var(--soft)}
+
+/* ---------- footer ---------- */
+footer{position:relative;margin-top:2.5rem;padding:1.5rem 0 2.5rem;font-size:.92em;text-align:center;color:var(--soft)}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--soft);-webkit-mask:var(--wave) 0 0/120px 8px repeat-x;mask:var(--wave) 0 0/120px 8px repeat-x}
+footer p{margin:0}
+.peek{position:absolute;left:50%;bottom:calc(100% - 4px);width:4.5rem;height:3.2rem;margin-left:-2.25rem;overflow:hidden;pointer-events:none}
+.peek svg{display:block;width:100%;height:auto;transform:translateY(45%)}
+footer:hover .peek svg,footer:focus-within .peek svg{transform:translateY(4%)}
+.m-frond{fill:none;stroke:var(--pink);stroke-width:4.5;stroke-dasharray:1 1.8}
+.m-stalk{fill:none;stroke:var(--pink-deep);stroke-width:1.2;stroke-linecap:round}
+.m-skin{fill:var(--axo-fill);stroke:var(--axo-line);stroke-width:1.3}
+.m-eye{fill:var(--axo-line)}
+.m-smile{fill:none;stroke:var(--axo-line);stroke-width:1.2;stroke-linecap:round}
+
+/* ---------- motion (only for people who have not asked for less) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth;transition:background-color .6s}
+  body{transition:color .6s}
+  .knob{transition:transform .35s cubic-bezier(.5,1.6,.5,1),background-color .35s,box-shadow .35s,scale .15s}
+  .track{transition:background-color .5s}
+  .top nav a::after{transition:transform .3s ease-out}
+  .peek svg{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .row:target h2 span{animation:swipe .8s ease-out}
+  @keyframes swipe{from{background-size:0% .62em}}
+}
+@media print{
+  .backdrop,.pond-toggle,.skip,.peek{display:none}
+}
+/* ---------- forced colours (Windows contrast themes): lines drawn as a masked background get a colour that shows ---------- */
+@media (forced-colors:active){
+  .top nav a::after,h2 span::after,footer::before{forced-color-adjust:none;background:CanvasText}
+}

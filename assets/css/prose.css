@@ -1,0 +1,100 @@
+/* ---------- a single post, and any other page of running text ---------- */
+.entry{padding-block:clamp(1.6rem,4vw,2.9rem)}
+.entry-meta{margin:0 0 .6rem}
+.entry .tags{margin:0 0 .4rem}
+.page-head{margin-bottom:1.8rem}
+
+/* the reading column: everything Markdown can produce */
+.prose{max-width:41rem}
+.prose > :first-child{margin-top:0}
+.prose > :last-child{margin-bottom:0}
+.prose p,.prose ul,.prose ol,.prose dl,.prose blockquote,.prose figure,.prose .highlight,.prose pre,.prose .table-scroll{margin:0 0 1.25rem}
+.prose h2,.prose h3,.prose h4{margin:2.2rem 0 .7rem;line-height:1.2;letter-spacing:-.01em;scroll-margin-top:1rem}
+.prose h2{font-size:clamp(1.45rem,1.25rem + .9vw,1.8rem)}
+.prose h3{font-size:1.3em}
+.prose h4{font-size:1.08em;font-style:italic}
+.prose h2 + h3,.prose h3 + h4{margin-top:1.2rem}
+.prose a{color:var(--pink-deep);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:.24em}
+.prose a:hover{text-decoration-thickness:2px}
+.prose a:active{color:var(--ink)}
+.prose strong{font-weight:700}
+.prose ul,.prose ol{padding-left:1.5rem}
+.prose li{margin:.3rem 0}
+.prose li > ul,.prose li > ol{margin:.3rem 0 0}
+.prose li::marker{color:var(--pink-deep)}
+.prose ol li::marker{font:.85em var(--mono)}
+.prose li:has(> input[type=checkbox]){list-style:none;margin-left:-1.4rem}
+.prose li > input[type=checkbox]{margin:0 .5em 0 0;accent-color:var(--pink-deep)}
+.prose dt{font-weight:700}
+.prose dd{margin:0 0 .6rem 1.5rem}
+.prose blockquote{padding:.15rem 0 .15rem 1.1rem;border-left:3px solid var(--pink);color:var(--soft);font-style:italic}
+.prose blockquote > :last-child{margin-bottom:0}
+.prose blockquote em,.prose figcaption em{font-style:normal}
+.prose hr{width:7.5rem;height:8px;margin:2.4rem auto;border:0;background:var(--soft);-webkit-mask:var(--wave) 0 0/120px 8px repeat-x;mask:var(--wave) 0 0/120px 8px repeat-x}
+@media (forced-colors:active){.prose hr{forced-color-adjust:none;background:CanvasText}}
+.prose img{max-width:100%;height:auto;border-radius:8px}
+.prose figure img{display:block;margin-inline:auto}
+.prose figure{text-align:center}
+.prose figcaption{margin-top:.55rem;font-size:.88em;font-style:italic;color:var(--soft)}
+.prose mark{padding:0 .15em;border-radius:.2em;background:var(--hl);color:inherit}
+.prose kbd{padding:.1em .4em;font:.82em var(--mono);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:5px;background:var(--card)}
+.prose sup{line-height:0}
+.prose .footnotes{margin-top:2.4rem;font-size:.9em;color:var(--soft)}
+.prose .footnotes hr{margin:0 0 1.2rem;width:7.5rem;margin-inline:0}
+
+/* tables scroll sideways inside their own box on narrow screens; the page never does */
+.table-scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.prose table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.45}
+.prose th,.prose td{padding:.55rem .85rem;text-align:left;vertical-align:top;border-bottom:1.5px dashed var(--line)}
+.prose th{font:600 .8rem/1.45 var(--mono);letter-spacing:.02em;white-space:nowrap;border-bottom:1.5px solid var(--ink)}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose .ta-center{text-align:center}
+.prose .ta-right{text-align:right}
+
+/* code */
+.prose code{font:.86em/1.5 var(--mono);font-variant-ligatures:none}
+.prose :not(pre) > code{padding:.12em .36em;border-radius:5px;background:var(--code-chip);overflow-wrap:anywhere}
+.prose a code{color:inherit}
+.prose pre{padding:.95rem 1.1rem;overflow-x:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--code-bg);color:var(--ink);box-shadow:var(--shadow);font:.84rem/1.6 var(--mono);-webkit-text-size-adjust:none;text-size-adjust:none;tab-size:4}
+.prose pre code{font:inherit;white-space:pre}
+.prose .highlight pre{margin:0}
+/* line numbers in a column of their own ({linenos=table}): Hugo then writes two code boxes side by side in a table.
+   The box around both is the one that gets the frame and scrolls sideways, so a long line still never widens the page. */
+.prose .highlight > div.chroma{overflow-x:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--code-bg);box-shadow:var(--shadow)}
+.prose .lntable pre{overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+.prose .lntable .lntd:first-child pre{padding-right:0}
+.prose .lntable .lntd:last-child{width:100%}
+
+/* older / newer */
+.pager{display:grid;gap:1rem 2rem;margin-top:3rem;padding-top:1.3rem;border-top:1.5px dashed var(--line);max-width:41rem}
+@media (min-width:36rem){.pager{grid-template-columns:1fr 1fr} .pager .newer{grid-column:2;text-align:right}}
+.pager span{display:block;font:.78rem/1.4 var(--mono);letter-spacing:.02em;color:var(--soft)}
+.pager a{color:inherit;text-decoration:none;font-weight:600;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0% .5em}
+.pager a:hover,.pager a:focus-visible{background-size:100% .5em}
+.back{margin:2rem 0 0}
+@media (prefers-reduced-motion:no-preference){
+  .pager a{transition:background-size .35s ease-out}
+}
+
+/* ---------- code colours (Hugo's Chroma classes; the colours come from the pond showing) ---------- */
+.chroma .line{display:flex}
+.chroma .cl{flex:1 0 auto}
+.chroma .ln,.chroma .lnt{white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .6em 0 0;color:var(--syn-com)}
+.chroma .lntable{border-spacing:0;padding:0;margin:0;border:0;width:auto}
+.chroma .lntd{vertical-align:top;padding:0;margin:0;border:0}
+.chroma .lnlinks{outline:none;text-decoration:none;color:inherit}
+.chroma .hl{background:var(--syn-mark)}
+.chroma .k,.chroma .kc,.chroma .kd,.chroma .kn,.chroma .kp,.chroma .kr,.chroma .nt,.chroma .ow,.chroma .or{color:var(--syn-kw)}
+.chroma .kt,.chroma .nc,.chroma .nn,.chroma .nb,.chroma .bp,.chroma .ni{color:var(--syn-type)}
+.chroma .nf,.chroma .fm,.chroma .nd,.chroma .nl{color:var(--syn-fn)}
+.chroma .s,.chroma .sa,.chroma .sb,.chroma .sc,.chroma .dl,.chroma .sd,.chroma .s2,.chroma .sh,.chroma .si,.chroma .sx,.chroma .sr,.chroma .s1,.chroma .ss,.chroma .gi{color:var(--syn-str)}
+.chroma .se{color:var(--syn-num);font-weight:600}
+.chroma .m,.chroma .mb,.chroma .mf,.chroma .mh,.chroma .mi,.chroma .il,.chroma .mo,.chroma .no,.chroma .na,.chroma .nv,.chroma .vc,.chroma .vg,.chroma .vi,.chroma .vm{color:var(--syn-num)}
+.chroma .c,.chroma .ch,.chroma .cm,.chroma .c1,.chroma .cs,.chroma .gp,.chroma .go{color:var(--syn-com)}
+.chroma .c,.chroma .ch,.chroma .cm,.chroma .c1,.chroma .cs,.chroma .ge{font-style:italic}
+.chroma .cp,.chroma .cpf{color:var(--syn-kw)}
+.chroma .gd,.chroma .gr,.chroma .gt,.chroma .err{color:var(--syn-del)}
+.chroma .gd{background:var(--syn-del-bg)}
+.chroma .gi{background:var(--syn-ins-bg)}
+.chroma .gh,.chroma .gu,.chroma .gs{font-weight:700}
+.chroma .gl{text-decoration:underline}

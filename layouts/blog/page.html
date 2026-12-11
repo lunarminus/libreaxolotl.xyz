@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="entry">
+  <header class="page-head">
+    {{- if not .Date.IsZero }}
+    <p class="entry-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+    {{- end }}
+    <h1>{{ partial "title.html" . }}</h1>
+    {{- with .Params.tags }}
+    <ul class="tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- $older := .PrevInSection }}{{ $newer := .NextInSection }}
+  {{- if or $older $newer }}
+  <nav class="pager" aria-label="More posts">
+    {{- with $older }}
+    <p class="older"><span>&larr; older</span> <a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></p>
+    {{- end }}
+    {{- with $newer }}
+    <p class="newer"><span>newer &rarr;</span> <a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></p>
+    {{- end }}
+  </nav>
+  {{- end }}
+  <p class="back"><a class="ink-link" href="{{ .CurrentSection.RelPermalink }}">&larr; All posts</a></p>
+</article>
+{{ end }}

@@ -1,0 +1,11 @@
+{{- /*
+  One stylesheet for the whole site: the files in assets/css/ joined in this order, run as a template
+  (so the palettes and the tag-filter rules can be generated), minified, and given a fingerprinted
+  file name so browsers can cache it for good.
+*/ -}}
+{{- $parts := slice -}}
+{{- range slice "tokens" "base" "backdrop" "components" "prose" "filter" -}}
+  {{- $parts = $parts | append (resources.Get (printf "css/%s.css" .)) -}}
+{{- end -}}
+{{- $css := $parts | resources.Concat "css/site.bundle.css" | resources.ExecuteAsTemplate "css/site.css" . | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

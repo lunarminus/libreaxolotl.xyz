@@ -1,0 +1,83 @@
+# Caddyfile.example - how Caddy can serve libreaxolotl.xyz
+#
+# This is an example to copy from, not a file the server reads.
+#
+# To use it: copy the "libreaxolotl.xyz { ... }" block below into the server's
+# real Caddyfile (on FreeBSD usually /usr/local/etc/caddy/Caddyfile), next to
+# any site blocks that are already there. If that file already has a block for
+# libreaxolotl.xyz, replace it or merge the lines into it: Caddy refuses to
+# start with two blocks for the same name. Leave any global options block (the
+# nameless "{ ... }" at the very top of the real file) as it is.
+#
+# Then check the file and reload:
+#
+#     caddy validate --config /usr/local/etc/caddy/Caddyfile
+#     service caddy reload
+#
+# Caddy gets and renews the HTTPS certificate by itself and redirects http://
+# to https://. Nothing here needs to change when the site is updated:
+# deploy/sync-site.sh only replaces the files in the folder named after "root".
+
+libreaxolotl.xyz {
+	# The folder that deploy/sync-site.sh fills. Keep the two in step.
+	root * /usr/local/www/libreaxolotl.xyz
+
+	# Compress text on the way out (HTML, CSS, the RSS feed, SVG).
+	encode zstd gzip
+
+	# Security headers, sent with every response.
+	header {
+		# The site is plain HTML and CSS from its own address, so the browser is
+		# told to refuse everything else: no scripts at all, no fonts, no frames,
+		# no forms, and styles and images only from this site.
+		Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'none'; script-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+		# Do not guess file types.
+		X-Content-Type-Options "nosniff"
+
+		# Do not allow other sites to show this one inside a frame.
+		X-Frame-Options "DENY"
+
+		# When a visitor follows a link to another site, tell that site only
+		# the domain they came from, not the page.
+		Referrer-Policy "strict-origin-when-cross-origin"
+
+		# Ask browsers to use HTTPS for this domain for the next year, without
+		# trying http:// first. Remove this line if you might ever need to
+		# serve the domain without HTTPS.
+		Strict-Transport-Security "max-age=31536000"
+	}
+
+	# Caching.
+	#
+	# The stylesheet's file name contains a fingerprint of its contents (for
+	# example /css/site.min.3f9a...c1.css). When the styles change, the name
+	# changes, so browsers may keep a copy for a year.
+	@fingerprinted path_regexp \.[0-9a-f]+\.css$
+	header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
+
+	# Everything else (pages, the feed, the favicon) keeps the same address when
+	# it changes, so browsers check back after five minutes. That is how long a
+	# visitor might still see the old version after you run sync-site.sh.
+	@not_fingerprinted not path_regexp \.[0-9a-f]+\.css$
+	header @not_fingerprinted Cache-Control "public, max-age=300"
+
+	# Serve the files.
+	file_server
+
+	# Addresses that do not exist get the site's own "not found" page
+	# (404.html from the built site), still with the 404 status.
+	handle_errors {
+		@notfound expression {http.error.status_code} == 404
+		rewrite @notfound /404.html
+		file_server
+	}
+}
+
+# Optional: send www.libreaxolotl.xyz to the bare name. Only switch this on if
+# the www name has a DNS record pointing at this server, otherwise Caddy will
+# keep trying, and failing, to get a certificate for it.
+#
+# www.libreaxolotl.xyz {
+# 	redir https://libreaxolotl.xyz{uri} permanent
+# }

@@ -1,0 +1,81 @@
+# LibreAxolotl: site configuration (Hugo).
+
+baseURL = "https://libreaxolotl.xyz/"
+title = "LibreAxolotl"
+locale = "en"
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+
+# A post appears as soon as its file is in content/blog/, whatever its date says.
+# (Unfinished posts are kept out of the site by living in drafts/, not by their date.)
+buildFuture = true
+
+# Tags on posts and projects are plain labels: no tag pages are generated.
+disableKinds = ["taxonomy", "term"]
+
+# The only feed is the blog's: /blog/index.xml
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+  page = ["html"]
+
+[params]
+  # Used for search engines and link previews on pages that have no description of their own.
+  description = "A small corner of the web for ideas, experiments and code."
+
+  # The greeting on the home page. Put *stars* around the words to highlight.
+  [params.hero]
+    greeting = "Hello, you've found *the pond*."
+    lede = "A small corner of the web for ideas, experiments and code. Pull up a lily pad and stay a while."
+
+  # The buttons under "Around the pond". icon is one of: code, fediverse, rss, email, link
+  [[params.socials]]
+    name = "Code"
+    url = "https://github.com/lunarminus"
+    icon = "code"
+
+  [[params.socials]]
+    name = "RSS"
+    url = "/blog/index.xml"
+    icon = "rss"
+
+  # More examples: remove the leading "# " and fill in the address to switch one on.
+  # [[params.socials]]
+  #   name = "Fediverse"
+  #   url = "https://YOUR-INSTANCE/@YOUR-NAME"
+  #   icon = "fediverse"
+  #
+  # [[params.socials]]
+  #   name = "Email"
+  #   url = "mailto:YOUR-ADDRESS"
+  #   icon = "email"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 40
+
+[markup]
+  [markup.highlight]
+    # Code blocks are coloured with CSS classes from the site's stylesheet, never inline styles.
+    noClasses = false
+    guessSyntax = false
+    tabWidth = 4
+    # {linenos=true} on a code block puts the numbers inside the block, in front of each line.
+    lineNumbersInTable = false
+  [markup.goldmark.parser]
+    # Lets an image on its own line become a figure with a caption.
+    wrapStandAloneImageWithinParagraph = false

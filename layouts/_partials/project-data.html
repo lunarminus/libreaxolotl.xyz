@@ -1,0 +1,4 @@
+{{- /* The list of projects from data/projects.toml (an empty list if there is none yet). */ -}}
+{{- $projects := slice -}}
+{{- with hugo.Data.projects }}{{ with .project }}{{ $projects = . }}{{ end }}{{ end -}}
+{{- return $projects -}}

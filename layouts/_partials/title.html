@@ -1,0 +1,10 @@
+{{- /*
+  A page's title as it is shown on the page: the text exactly as typed in the front matter, except that
+  quotes, apostrophes, dashes and "..." become their typographic forms, the same way they do in the body text.
+  Nothing else in a title is treated as Markdown or HTML: every other punctuation mark is escaped first,
+  so a title such as "Life without <script>" or "__init__ explained" comes out letter for letter.
+*/ -}}
+{{- $t := .Title | strings.TrimSpace | replaceRE `\s+` " " -}}
+{{- $t = replaceRE "([!#$%&()*+/:;<=>?@\\[\\\\\\]^_`{|}~])" "\\$1" $t -}}
+{{- $t = $t | replaceRE `^(\d+)\.` "$1\\." | replaceRE `^-` "\\-" | replaceRE `(?i)\bwww\.` "www\\." -}}
+{{- return (.RenderString $t) -}}

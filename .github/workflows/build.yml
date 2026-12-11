@@ -1,0 +1,182 @@
+# Builds the site with Hugo and puts the finished files on the "site" branch.
+#
+# main  = what you edit (Markdown, templates, styles, config)
+# site  = what the web server serves (plain HTML and CSS, nothing else)
+#
+# The server never needs Hugo: deploy/sync-site.sh downloads the "site" branch.
+
+name: Build and publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The job needs to push one branch. It gets no other access.
+permissions:
+  contents: write
+
+# One run at a time, so two quick pushes cannot race on the "site" branch.
+# A run that is already publishing is allowed to finish.
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+env:
+  # To update Hugo, change BOTH lines together:
+  #   1. HUGO_VERSION: the release number, without the leading "v".
+  #   2. HUGO_SHA256: the line for hugo_extended_<version>_linux-amd64.tar.gz in
+  #      https://github.com/gohugoio/hugo/releases/download/v<version>/hugo_<version>_checksums.txt
+  # If they do not match, the run stops before Hugo is used.
+  HUGO_VERSION: "0.172.0"
+  HUGO_SHA256: "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034"
+  # The branch that receives the built files.
+  SITE_BRANCH: site
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Hugo
+        id: hugo
+        run: |
+          set -u
+          archive="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${archive}"
+          mkdir -p "${RUNNER_TEMP}/hugo"
+          cd "${RUNNER_TEMP}/hugo"
+          curl --fail --silent --show-error --location --retry 3 \
+            --proto '=https' --tlsv1.2 --output "${archive}" "${url}"
+          echo "${HUGO_SHA256}  ${archive}" | sha256sum --check --strict -
+          tar -xzf "${archive}" hugo
+          installed="$(./hugo version)"
+          echo "${installed}"
+          case "${installed}" in
+            *"v${HUGO_VERSION}"*) ;;
+            *) echo "::error::Expected Hugo v${HUGO_VERSION}."; exit 1 ;;
+          esac
+          echo "${RUNNER_TEMP}/hugo" >> "${GITHUB_PATH}"
+
+      - name: Build the site
+        id: build
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify --panicOnWarning
+
+      # The site's first rule is "no JavaScript". This stops a <script> element,
+      # an inline event handler (onclick= and the like) or a javascript: address
+      # from ever reaching the server. Text that only mentions "<script>", such
+      # as a post's title, is fine: the check reads the pages as a browser does.
+      - name: Check that no JavaScript got in
+        id: guard
+        run: |
+          set -u
+          if [ ! -s public/index.html ]; then
+            echo "::error::The build produced no public/index.html."
+            exit 1
+          fi
+          status=0
+          python3 .github/scripts/no-javascript.py public || status=$?
+          if [ "${status}" -eq 1 ]; then
+            echo "::error::Built pages contain JavaScript (listed above). This site ships none."
+            exit 1
+          elif [ "${status}" -ne 0 ]; then
+            echo "::error::Could not check the built pages (exit ${status})."
+            exit 1
+          fi
+
+      # Adds one ordinary commit on top of the "site" branch (never a force
+      # push), and only when the built files differ from what is already there.
+      # Pushes made with the job's own token do not start another run, and this
+      # workflow only listens to "main", so it cannot trigger itself.
+      - name: Publish to the site branch
+        id: publish
+        if: github.ref == 'refs/heads/main'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          GIT_AUTHOR_NAME: "github-actions[bot]"
+          GIT_AUTHOR_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+          GIT_COMMITTER_NAME: "github-actions[bot]"
+          GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+        run: |
+          set -u
+          summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          repo_git_dir="$(git rev-parse --absolute-git-dir)"
+          branch_ref="refs/heads/${SITE_BRANCH}"
+          tracking_ref="refs/remotes/origin/${SITE_BRANCH}"
+
+          if [ ! -s public/index.html ]; then
+            echo "::error::Nothing to publish: public/index.html is missing."
+            exit 1
+          fi
+
+          # Harmless empty marker: it tells GitHub Pages (if it is ever switched
+          # on for this branch) to serve the files exactly as they are.
+          : > public/.nojekyll
+
+          # Does the branch exist yet? Exit code 2 means "no such branch";
+          # anything else that is not 0 is a real failure.
+          status=0
+          git ls-remote --exit-code origin "${branch_ref}" > /dev/null || status=$?
+          parent=""
+          if [ "${status}" -eq 0 ]; then
+            git fetch --quiet --no-tags --depth=1 origin "+${branch_ref}:${tracking_ref}"
+            parent="$(git rev-parse --verify "${tracking_ref}^{commit}")"
+          elif [ "${status}" -ne 2 ]; then
+            echo "::error::Could not ask the repository about the ${SITE_BRANCH} branch."
+            exit 1
+          fi
+
+          # Record public/ exactly as it is, as a git tree, using a throwaway
+          # index. Files that were deleted from the site vanish from the tree.
+          # --force: public/ is ignored on main, but must be recorded here.
+          index_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/site-index.XXXXXX")"
+          # Every command in the brackets must succeed, or nothing is published.
+          status=0
+          tree="$(
+            cd public &&
+            export GIT_DIR="${repo_git_dir}" GIT_WORK_TREE="${PWD}" GIT_INDEX_FILE="${index_dir}/index" &&
+            git add --all --force . > /dev/null &&
+            git write-tree
+          )" || status=$?
+          rm -rf "${index_dir}"
+          if [ "${status}" -ne 0 ] || [ -z "${tree}" ]; then
+            echo "::error::Could not record the built files. Nothing was published."
+            exit 1
+          fi
+          if ! git cat-file -e "${tree}:index.html" 2> /dev/null; then
+            echo "::error::The recorded site has no index.html. Nothing was published."
+            exit 1
+          fi
+
+          if [ -n "${parent}" ] && [ "${tree}" = "$(git rev-parse "${parent}^{tree}")" ]; then
+            echo "The built site is identical to the ${SITE_BRANCH} branch. Nothing to publish."
+            echo "Built ${SOURCE_SHA}: no change, nothing published." >> "${summary}"
+            exit 0
+          fi
+
+          # The commit message names the source commit it was built from.
+          subject="Build site from ${SOURCE_SHA:0:12}"
+          body="Source commit: ${SOURCE_URL}"
+          if [ -n "${parent}" ]; then
+            commit="$(git commit-tree "${tree}" -p "${parent}" -m "${subject}" -m "${body}")"
+          else
+            echo "The ${SITE_BRANCH} branch does not exist yet. Creating it."
+            commit="$(git commit-tree "${tree}" -m "${subject}" -m "${body}")"
+          fi
+
+          # A plain push. If the branch moved in the meantime it is refused and
+          # the run fails, rather than overwriting anything.
+          git push --quiet origin "${commit}:${branch_ref}"
+          echo "Published ${commit} to ${SITE_BRANCH}."
+          echo "Built ${SOURCE_SHA} and published it to the ${SITE_BRANCH} branch as ${commit}." >> "${summary}"

@@ -1,0 +1,33 @@
+{{- /*
+  Images in posts. ![description](/images/picture.png "Optional caption"): an image on a line of its own becomes a figure,
+  and its title becomes the caption.
+  A picture that is not in static/, or that lives on another website, stops the build with a message that names the post,
+  instead of going out as a broken image (the server's Content-Security-Policy refuses pictures from other sites).
+*/ -}}
+{{- $src := .Destination -}}
+{{- $w := 0 }}{{ $h := 0 -}}
+{{- $u := urls.Parse $src -}}
+{{- if or (in (slice "http" "https") $u.Scheme) (and $u.Host (not $u.Scheme)) -}}
+  {{- errorf "%s: the picture %q is on another website. This site only shows pictures of its own: put the file in static/images/ and write the address as /images/<file name>." (.Page.File | default .Page).Path $src -}}
+{{- else if not (or $u.Scheme (strings.HasPrefix $src "#")) -}}
+  {{- /* a file of this site: find it under static/, whether the path starts at the site's root (/images/...) or is relative to the page */ -}}
+  {{- $path := $u.Path -}}
+  {{- if not (strings.HasPrefix $path "/") }}{{ $path = path.Join .Page.RelPermalink $path }}{{ end -}}
+  {{- $file := printf "static%s" $path -}}
+  {{- if not (fileExists $file) -}}
+    {{- errorf "%s: the picture %q was not found (looked for %s). Put the file in static/images/ and write the address as /images/<file name>." (.Page.File | default .Page).Path $src $file -}}
+  {{- else if not (strings.HasSuffix (lower $path) ".svg") -}}
+    {{- with imageConfig $file }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+  {{- end -}}
+  {{- if strings.HasPrefix $src "/" }}{{ $src = relURL (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- end -}}
+{{- if .IsBlock -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async">
+  {{- with .Title }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

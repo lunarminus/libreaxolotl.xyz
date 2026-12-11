@@ -1,0 +1,25 @@
+{{- /*
+  The tags offered as filter chips: every distinct tag in data/projects.toml, in alphabetical order.
+  Returns a dict:
+    list  the chips, each a dict with "id" (T1, T2, ...: the id of its radio button and the class on matching cards)
+          and "label" (the tag as it is written in the data file);
+    ids   a lookup from a tag, in lower case, to its id.
+  Tags are compared without regard to capitals, and otherwise letter for letter, so "c", "c++" and "c#" are three chips.
+  Both are empty unless there are at least two projects and at least two different tags
+  (a filter with nothing to choose between is not shown).
+*/ -}}
+{{- $projects := partial "project-data.html" . -}}
+{{- $labels := dict -}}
+{{- range $projects }}{{ range .tags -}}
+  {{- $label := strings.TrimSpace (string .) }}{{ $key := lower $label -}}
+  {{- if and $key (not (isset $labels $key)) }}{{ $labels = merge $labels (dict $key $label) }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $list := slice }}{{ $ids := dict -}}
+{{- if and (ge (len $projects) 2) (ge (len $labels) 2) -}}
+  {{- range $key, $label := $labels -}}
+    {{- $id := printf "T%d" (add (len $list) 1) -}}
+    {{- $list = $list | append (dict "id" $id "label" $label) -}}
+    {{- $ids = merge $ids (dict $key $id) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "list" $list "ids" $ids) -}}

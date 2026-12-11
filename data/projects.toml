@@ -1,0 +1,8 @@
+# One [[project]] block per project. Every card links straight to its repository.
+# tags: short lowercase labels ("rust", "c++"); they become the filter chips above the cards.
+
+[[project]]
+name = "libreaxolotl.xyz"
+description = "This website: plain HTML and CSS built with Hugo, no JavaScript."
+url = "https://github.com/lunarminus/libreaxolotl.xyz"
+tags = ["hugo", "html", "css"]

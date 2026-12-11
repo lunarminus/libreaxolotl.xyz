@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="entry">
+  <header class="page-head">
+    <h1>{{ partial "title.html" . }}</h1>
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- if eq .RelPermalink ("about/" | relURL) }}
+  <div class="back">{{ partial "socials.html" . }}</div>
+  {{- end }}
+</article>
+{{ end }}

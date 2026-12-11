@@ -1,0 +1,97 @@
+/* ---------- the dotted backdrop and its two light effects ----------
+   The dot grid is not painted on the page. It is painted on .backdrop, a sheet exactly as big as the window
+   that stays put behind everything while the page scrolls over it. Both effects are drawn on that same sheet,
+   on the same 24px grid, so a lit dot always sits exactly on a plain dot, and what the effects cost the
+   graphics card depends on the size of the window only, never on how long the page is.
+   Height is the "large viewport" so nothing is left bare when a phone's address bar slides away. */
+.backdrop{
+  position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;
+  overflow:hidden;overflow:clip;pointer-events:none;-webkit-user-select:none;user-select:none;
+  background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:24px 24px;
+}
+.backdrop div{display:none;position:absolute;inset:0}
+
+/* Day pond, Ripple: rings of colour that grow from three points of the window. The layer is masked by the dot pattern, so the light only shows through the dots. */
+.lit-ripple{-webkit-mask:var(--dot-mask);mask:var(--dot-mask)}
+.lit-ripple i{
+  position:absolute;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(closest-side,transparent 50%,rgba(var(--c2),calc(var(--core)*var(--swell)*.5)) 61%,transparent 72%,transparent 77%,rgba(var(--c1),calc(var(--core)*var(--swell))) 89%,transparent 100%);
+}
+.lit-ripple i:nth-child(1){left:16%;top:25%;--c1:var(--lit-a);--c2:var(--lit-b)}
+.lit-ripple i:nth-child(2){left:84%;top:104%;--c1:var(--lit-c);--c2:var(--lit-a)}
+.lit-ripple i:nth-child(3){left:58%;top:-14%;--c1:var(--lit-b);--c2:var(--lit-a)}
+
+/* Night pond, Twinkle ("fireflies"): lit dots that fade in and out, a few at a time.
+   Each <i> is a strip two rows of the dot grid high (48px) and as wide as the window, starting at row --r. It carries two
+   lit dots on its upper row (at grid squares --a and --a + --h) and two on its lower row (at --b and --b + --h + 2),
+   and the four repeat along the strip every --t.
+   The strips belong to six groups by turns. A group's strips fade in and out together and hop a dot or two while they are
+   dark; the groups run on two clocks of different lengths, three groups per clock a third of a cycle apart, so as one group
+   fades the next is already rising: a few dots are always glowing somewhere and the page never lights up all at once.
+   The six groups repeat their dots every 35, 37, 39, 41, 43 and 47 grid squares (no common factor, so the combined
+   pattern does not repeat within any screen).
+   Why strips: the browser keeps a picture of every animated layer in graphics memory. A strip is a picture two rows high,
+   so all of them together are a fraction of one window-sized picture (the first version of this effect kept six of those).
+   Everything is placed in whole grid squares, which is what keeps every lit dot exactly on a plain dot at any window size.
+   The 48 strips reach 2304px down, enough for a 4K screen. */
+.lit-twinkle i{
+  position:absolute;left:-48px;right:-48px;top:calc(var(--r)*24px);height:48px;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,var(--c1,var(--dot-a))) calc(var(--a)*24px) 0/var(--t) 24px repeat-x,radial-gradient(circle,var(--c2,var(--dot-a))) calc((var(--a) + var(--h))*24px) 0/var(--t) 24px repeat-x,radial-gradient(circle,var(--c2,var(--dot-a))) calc(var(--b)*24px) 24px/var(--t) 24px repeat-x,radial-gradient(circle,var(--c1,var(--dot-a))) calc((var(--b) + var(--h) + 2)*24px) 24px/var(--t) 24px repeat-x;
+}
+.lit-twinkle i:nth-child(6n+1){--t:840px;--h:13}
+.lit-twinkle i:nth-child(6n+2){--t:888px;--h:13}
+.lit-twinkle i:nth-child(6n+3){--t:936px;--h:14}
+.lit-twinkle i:nth-child(6n+4){--t:984px;--h:15}
+.lit-twinkle i:nth-child(6n+5){--t:1032px;--h:15}
+.lit-twinkle i:nth-child(6n){--t:1128px;--h:17}
+/* strips that would lie wholly below the window are switched off, so they cost nothing (each block of six strips is 288px deep;
+   the limits leave room for the hops and for a phone's address bar sliding away) */
+@media (max-height:1848px){.lit-twinkle i:nth-child(n+43){display:none}}
+@media (max-height:1560px){.lit-twinkle i:nth-child(n+37){display:none}}
+@media (max-height:1272px){.lit-twinkle i:nth-child(n+31){display:none}}
+@media (max-height:984px){.lit-twinkle i:nth-child(n+25){display:none}}
+@media (max-height:696px){.lit-twinkle i:nth-child(n+19){display:none}}
+@media (max-height:408px){.lit-twinkle i:nth-child(n+13){display:none}}
+/* colours: most dots are pink (--dot-a); some strips swap one or both of their pairs for gold (--dot-c) or green (--dot-b) */
+.lit-twinkle i:nth-child(5n+2){--c1:var(--dot-c)}
+.lit-twinkle i:nth-child(5n+4){--c1:var(--dot-b)}
+.lit-twinkle i:nth-child(7n+3),.lit-twinkle i:nth-child(7n+6){--c2:var(--dot-c)}
+.lit-twinkle i:nth-child(7n+1){--c2:var(--dot-b)}
+{{- /* Where the strips go. The 48 strips are 8 blocks of six, each block 12 rows deep; every block holds one strip of each group,
+       in an order that changes from block to block ($order), so each group is spread evenly down the window however tall it is.
+       From one block to the next a group's dots move on by a good quarter of their repeat distance ($stride), and the lower row's
+       dots sit about half a repeat along from the upper row's, so that even on a narrow phone every group keeps dots in view. */ -}}
+{{- $every := slice 35 37 39 41 43 47 }}
+{{- $first := slice 5 20 11 30 2 25 }}
+{{- $stride := slice 9 10 11 11 12 13 }}
+{{- $order := slice (slice 0 3 1 5 2 4) (slice 4 1 5 2 0 3) (slice 2 5 3 0 4 1) (slice 5 2 0 4 1 3) (slice 1 4 2 3 5 0) (slice 3 0 4 1 5 2) (slice 2 4 0 5 3 1) }}
+{{- range $n := seq 48 }}
+  {{- $i := sub $n 1 }}{{ $g := mod $i 6 }}{{ $k := div $i 6 }}
+  {{- $t := index $every $g }}
+  {{- $row := mul 2 (add (mul $k 6) (index (index $order (mod $k 7)) $g)) }}
+  {{- $a := mod (add (index $first $g) (mul $k (index $stride $g))) $t }}
+  {{- $b := mod (add $a (div (mul $t 11) 20) (mod (mul $k 3) 5) -2) $t }}
+.lit-twinkle i:nth-child({{ $n }}){--r:{{ $row }};--a:{{ $a }};--b:{{ $b }}}
+{{- end }}
+
+@media (prefers-reduced-motion:no-preference){
+  .backdrop .lit-ripple{display:var(--day-only)}
+  .backdrop .lit-twinkle{display:var(--night-only)}
+  .lit-ripple,.lit-twinkle{animation:lit-in 1.6s ease-out}
+  .lit-ripple i:nth-child(1){animation:ripple 17s linear -2s infinite}
+  .lit-ripple i:nth-child(2){animation:ripple 21s linear -11s infinite}
+  .lit-ripple i:nth-child(3){animation:ripple 19s linear -6s infinite}
+  .lit-twinkle i:nth-child(6n+1){animation:tw-pulse-a 8.4s ease-in-out -0.50s infinite,tw-hop-a 42s step-end -0.50s infinite}
+  .lit-twinkle i:nth-child(6n+2){animation:tw-pulse-b 10.6s ease-in-out -1.60s infinite,tw-hop-b 42.4s step-end -1.60s infinite}
+  .lit-twinkle i:nth-child(6n+3){animation:tw-pulse-a 8.4s ease-in-out -3.30s infinite,tw-hop-c 50.4s step-end -3.30s infinite}
+  .lit-twinkle i:nth-child(6n+4){animation:tw-pulse-b 10.6s ease-in-out -5.13s infinite,tw-hop-a 53s step-end -5.13s infinite}
+  .lit-twinkle i:nth-child(6n+5){animation:tw-pulse-a 8.4s ease-in-out -6.10s infinite,tw-hop-b 33.6s step-end -6.10s infinite}
+  .lit-twinkle i:nth-child(6n){animation:tw-pulse-b 10.6s ease-in-out -8.67s infinite,tw-hop-c 63.6s step-end -8.67s infinite}
+  @keyframes tw-hop-a{0%{transform:translate(0px,0px)}20%{transform:translate(48px,-24px)}40%{transform:translate(-24px,48px)}60%{transform:translate(24px,24px)}80%{transform:translate(-48px,-48px)}}
+  @keyframes tw-hop-b{0%{transform:translate(0px,0px)}25%{transform:translate(-48px,24px)}50%{transform:translate(48px,-48px)}75%{transform:translate(-24px,-24px)}}
+  @keyframes tw-hop-c{0%{transform:translate(0px,0px)}16.67%{transform:translate(48px,24px)}33.33%{transform:translate(-24px,-48px)}50%{transform:translate(24px,48px)}66.67%{transform:translate(-48px,0px)}83.33%{transform:translate(0px,-24px)}}
+  @keyframes lit-in{from{opacity:0}}
+  @keyframes ripple{0%{transform:scale(.06);opacity:0;animation-timing-function:cubic-bezier(.2,.45,.45,1)}7%{opacity:1}48%{opacity:.6}86%,100%{transform:scale(2.15);opacity:0}}
+  @keyframes tw-pulse-a{0%,22%{opacity:0}34%{opacity:1}44%{opacity:.8}66%,100%{opacity:0}}
+  @keyframes tw-pulse-b{0%,20%{opacity:0}29%{opacity:.9}37%{opacity:.3}46%{opacity:1}68%,100%{opacity:0}}
+}

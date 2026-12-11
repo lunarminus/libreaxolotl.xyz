@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{- /* Every id in these templates has a capital letter in it (pageTop, pondSwitch, ...). The ids Hugo gives the
+       headings of a post are always lower-case, so a heading can never end up with the same id as part of the page. */}}
+<a class="skip" href="#pageMain">Skip to content</a>
+
+{{/* The dotted backdrop and its light effects: decorative, fixed behind the page (see assets/css/backdrop.css). */}}
+<div class="backdrop" aria-hidden="true">
+  <div class="lit-ripple"><i></i><i></i><i></i></div>
+  <div class="lit-twinkle">{{ range seq 48 }}<i></i>{{ end }}</div>
+</div>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="miniAxo" viewBox="0 0 64 44">
+    <path class="m-frond" d="M18 16C15 11 13 8 12 3M15 20C10 17 7 14 4 9M14 25C9 25 5 24 1 22M46 16C49 11 51 8 52 3M49 20C54 17 57 14 60 9M50 25C55 25 59 24 63 22"/>
+    <path class="m-stalk" d="M18 16C15 11 13 8 12 3M15 20C10 17 7 14 4 9M14 25C9 25 5 24 1 22M46 16C49 11 51 8 52 3M49 20C54 17 57 14 60 9M50 25C55 25 59 24 63 22"/>
+    <ellipse class="m-skin" cx="32" cy="25" rx="18.5" ry="12.5"/>
+    <circle class="m-eye" cx="25" cy="24" r="1.7"/><circle class="m-eye" cx="39" cy="24" r="1.7"/>
+    <path class="m-smile" d="M28.5 29Q32 32 35.5 29"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  {{ partial "header.html" . }}
+
+  <main id="pageMain">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer>
+    <div class="peek" aria-hidden="true"><svg viewBox="0 0 64 44"><use href="#miniAxo"/></svg></div>
+    <p><a class="ink-link" href="#pageTop">back to the top &uarr;</a></p>
+  </footer>
+</div>
+</body>
+</html>

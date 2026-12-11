@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="row">
+  <header class="page-head">
+    <h1>{{ partial "title.html" . }}</h1>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+  {{ partial "projects.html" (dict "level" 2) }}
+</div>
+{{ end }}

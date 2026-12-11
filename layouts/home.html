@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+<section class="row" aria-labelledby="helloTitle">
+  <div class="hero">
+    <div>
+      <h1 id="helloTitle">{{ site.Params.hero.greeting | .RenderString }}</h1>
+      <p class="lede">{{ site.Params.hero.lede | .RenderString }}</p>
+      <p class="cta"><a class="ink-link" href="{{ "blog/" | relURL }}">Read the blog &rarr;</a> <a class="ink-link" href="{{ "projects/" | relURL }}">Poke at projects</a></p>
+    </div>
+    {{ partial "axolotl.html" . }}
+  </div>
+</section>
+
+<section class="row" id="latestPosts" aria-labelledby="latestPostsTitle">
+  <h2 id="latestPostsTitle"><span>Latest posts</span></h2>
+  {{- with first 3 $posts }}
+  {{ partial "post-list.html" . }}
+  <a class="ink-link" href="{{ "blog/" | relURL }}">All posts &rarr;</a>
+  {{- else }}
+  <p class="empty">Nothing here yet.</p>
+  {{- end }}
+</section>
+
+<section class="row" id="homeProjects" aria-labelledby="homeProjectsTitle">
+  <h2 id="homeProjectsTitle"><span>Projects</span></h2>
+  {{ partial "projects.html" (dict "level" 3) }}
+</section>
+
+<section class="row about" id="aroundThePond" aria-labelledby="aroundThePondTitle">
+  <h2 id="aroundThePondTitle"><span>Around the pond</span></h2>
+  {{ with site.GetPage "/about" }}{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}{{ end }}
+  {{ partial "socials.html" . }}
+</section>
+{{ end }}

@@ -1,0 +1,22 @@
+{{- /* A list of posts: date, title, the summary from the post's front matter (if it has one) and a fold-out with the opening lines. */ -}}
+<ul class="posts">
+  {{- range . }}
+  <li class="post">
+    {{- if .Date.IsZero }}
+    <span class="when">undated</span>
+    {{- else }}
+    <time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{- end }}
+    <div>
+      <h3><a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></h3>
+      {{- if .RawSummary }}
+      <p>{{ .Summary }}</p>
+      {{- end }}
+      {{- with .Plain | htmlUnescape | strings.TrimSpace | strings.Truncate 280 }}
+      <details><summary>peek at the first lines</summary>
+        <p class="excerpt">{{ . }}</p></details>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>

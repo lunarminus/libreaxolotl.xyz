@@ -1,0 +1,26 @@
+{{- $page := . -}}
+<header class="top" id="pageTop">
+  <a class="logo" href="{{ site.Home.RelPermalink }}">
+    <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#miniAxo"/></svg>
+    <span>Libre<em>Axolotl</em></span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {{- range site.Menus.main }}
+      {{- $current := "" -}}
+      {{- with .Page -}}
+        {{- if eq . $page }}{{ $current = "page" }}
+        {{- else if and (not .IsHome) (.IsAncestor $page) }}{{ $current = "true" }}{{ end -}}
+      {{- end }}
+      <li><a href="{{ .URL }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- /* Swaps the day pond and the night pond for this page. The words inside are the checkbox's name, so it always says which pond is showing. */}}
+  <label class="pond-toggle">
+    <input type="checkbox" id="pondSwitch" class="vh">
+    <span class="track" aria-hidden="true"><span class="knob"></span></span>
+    <span class="vh">Swap the day and night ponds. Showing now:</span>
+    <span class="txt"><span class="t-day">day pond</span><span class="t-night">night pond</span></span>
+  </label>
+</header>

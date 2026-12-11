@@ -1,0 +1,10 @@
+# Brainstorming scratch files (never published)
+.superpowers/
+
+# Hugo build output and caches
+public/
+resources/
+.hugo_build.lock
+
+# Unfinished posts live here until they are moved into content/blog/
+drafts/

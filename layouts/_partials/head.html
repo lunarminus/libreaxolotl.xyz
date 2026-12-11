@@ -1,0 +1,43 @@
+{{- $is404 := eq .Kind "404" -}}
+{{- /* The page's own title as plain text, with the same typographic quotes and dashes as on the page. */ -}}
+{{- $own := site.Title -}}
+{{- if not (or .IsHome $is404) }}{{ $own = partial "title.html" . | plainify | htmlUnescape }}{{ end -}}
+{{- $title := site.Title -}}
+{{- if $is404 }}{{ $title = printf "Page not found · %s" site.Title }}
+{{- else if not .IsHome }}{{ $title = printf "%s · %s" $own site.Title }}{{ end -}}
+{{- $desc := site.Params.description -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- if .RawSummary }}{{ $desc = .Summary | plainify | htmlUnescape }}
+  {{- else }}{{ $desc = or (.Plain | htmlUnescape | strings.TrimSpace | strings.Truncate 160) $desc }}{{ end -}}
+{{- else if .Description -}}
+  {{- $desc = .Description -}}
+{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{ partial "css.html" . }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: blog" href="{{ .RelPermalink }}">
+{{- end }}{{ end }}
+{{- if not $is404 }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $own }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- if and .IsPage (eq .Section "blog") }}
+<meta property="og:type" content="article">
+{{- if not .Date.IsZero }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- else }}
+<meta property="og:type" content="website">
+{{- end }}
+{{- end }}

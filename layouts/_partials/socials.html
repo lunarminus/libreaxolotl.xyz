@@ -1,0 +1,21 @@
+{{- /* The row of buttons from [[params.socials]] in hugo.toml. icon: code, fediverse, rss, email or link (anything else falls back to link). */ -}}
+{{- with site.Params.socials }}
+<ul class="socials">
+  {{- range . }}
+  {{- $icon := .icon | default "link" }}
+  <li><a href="{{ .url | relURL }}"{{ if not (in (slice "rss" "email") $icon) }} rel="me"{{ end }}><svg viewBox="0 0 24 24" aria-hidden="true">
+    {{- if eq $icon "code" -}}
+      <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>
+    {{- else if eq $icon "fediverse" -}}
+      <circle cx="5.5" cy="7" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M8 6.8l8-.6M6.8 9.2l4 7.1M17.2 8.2l-4 8.1"/>
+    {{- else if eq $icon "rss" -}}
+      <circle cx="6" cy="18" r="1.6"/><path d="M4.5 11a8.5 8.5 0 0 1 8.5 8.5M4.5 4.5a15 15 0 0 1 15 15"/>
+    {{- else if eq $icon "email" -}}
+      <path d="M3 6h18v12H3zM3.5 6.5l8.5 7 8.5-7"/>
+    {{- else -}}
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>
+    {{- end -}}
+  </svg>{{ .name }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

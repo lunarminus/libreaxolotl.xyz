@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="row lost" aria-labelledby="lostTitle">
+  {{ partial "axolotl.html" . }}
+  <h1 id="lostTitle">Nothing but water here.</h1>
+  <p class="lede">That page is not in the pond (error 404).</p>
+  <p><a class="ink-link" href="{{ site.Home.RelPermalink }}">Swim back home &rarr;</a></p>
+</section>
+{{ end }}

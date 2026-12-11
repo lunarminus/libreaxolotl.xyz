@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="row">
+  <header class="page-head">
+    <h1>{{ partial "title.html" . }}</h1>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+  {{- range .RegularPages.GroupByDate "2006" }}
+  <section class="year" aria-labelledby="postsOf{{ .Key }}">
+    <h2 id="postsOf{{ .Key }}"><span>{{ if eq .Key "0001" }}Undated{{ else }}{{ .Key }}{{ end }}</span></h2>
+    {{ partial "post-list.html" .Pages }}
+  </section>
+  {{- else }}
+  <p class="empty">Nothing here yet.</p>
+  {{- end }}
+</div>
+{{ end }}
