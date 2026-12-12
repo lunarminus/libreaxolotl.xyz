@@ -57,20 +57,9 @@
 .empty{font-style:italic;color:var(--soft)}
 
 /* ---------- projects ---------- */
-/* the radio buttons behind the chips share the chips' grid cell (see .cover in base.css) */
-.filterable{display:grid;grid-template-columns:minmax(0,1fr)}
-.filterable > .cover{position:static;grid-area:1/1}
-.chips{grid-area:1/1}
-.cards{grid-area:2/1}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.4rem}
-.chips i{margin-right:.2rem;font-size:.9em;color:var(--soft)}
-.chips label{padding:.5rem .85rem;font:.8rem/1 var(--mono);border:1.5px solid var(--ink);border-radius:var(--wobbly);background:var(--card);cursor:pointer;-webkit-user-select:none;user-select:none}
-.chips label:hover{background:var(--hl)}
-.chips label:active{transform:translateY(1px) scale(.95)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:1.5rem;list-style:none;margin:0;padding:0}
 .cards.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.5rem),1fr))}
-/* a card is a column, so that its tags can sit at its bottom edge: cards that share a row then end alike, however long their text is */
-.card{position:relative;display:flex;flex-direction:column;padding:1.35rem 1.3rem 1.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+.card{position:relative;padding:1.35rem 1.3rem 1.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
 .card:hover,.card:focus-within{transform:translateY(-4px)}
 .card:active{transform:translateY(-1px) scale(.985)}
 /* a card's title is an h3 under the home page's "Projects" heading and an h2 on the Projects page: same look */
@@ -80,11 +69,10 @@
 .card:hover h2 a,.card:hover h3 a{text-decoration:underline wavy;text-underline-offset:.25em}
 .card h2 a:focus-visible,.card h3 a:focus-visible{outline:none}
 .card h2 a:focus-visible::after,.card h3 a:focus-visible::after{outline:3px solid var(--pink-deep);outline-offset:3px}
-.card p{margin:0 0 .9rem;font-size:.95em;line-height:1.5}
+.card p{margin:0;font-size:.95em;line-height:1.5}
 /* on a project the owner only contributed to: the line under the title that says so, and whose project it is */
 .card .credit{margin:-.2rem 0 .6rem;font-size:.85rem;line-height:1.4;font-style:italic;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
-.card .tags{margin-top:auto}
 .tags li{padding:.3rem .55rem;font:.72rem/1 var(--mono);border:1px dashed var(--green);border-radius:999px;color:var(--green);background:var(--card)}
 
 /* ---------- about / socials ---------- */
@@ -109,8 +97,8 @@
   .post h3 a{transition:background-size .35s ease-out}
   .post summary::before{transition:transform .2s}
   .post details[open] .excerpt{animation:unfold .35s ease-out}
-  .card{transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s,filter .3s}
-  .chips label,.socials a{transition:transform .15s,box-shadow .15s,background-color .2s,color .2s}
+  .card{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+  .socials a{transition:transform .15s,box-shadow .15s,background-color .2s,color .2s}
   .socials a:hover svg{animation:wiggle .5s ease-in-out}
   .bob{animation:bob 5s ease-in-out infinite}
   .gills-l{animation:sway 4s ease-in-out infinite}

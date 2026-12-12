@@ -116,11 +116,9 @@ Projects live in `data/projects.toml`. Add one block per project:
 name = "my-project"
 description = "One or two sentences about what it does."
 url = "https://github.com/lunarminus/my-project"
-tags = ["rust", "cli"]
 ```
 
 - `url` is the project's GitHub repository. The card on the site links straight to it; there are no separate project pages.
-- `tags` are short labels, by habit in lowercase (`"rust"`, `"c++"`, `"web audio"`). They become the chips above the cards: choosing one makes the projects without that tag step back. Capital letters make no difference (`"CSS"` and `"css"` are the same tag); otherwise a tag must be spelled the same on every project that shares it. The chips appear once there are at least two projects and at least two different tags.
 
 For a project you helped with but did not start, add two more lines to its block:
 
@@ -129,7 +127,6 @@ For a project you helped with but did not start, add two more lines to its block
 name = "their-project"
 description = "One or two sentences about what it does."
 url = "https://github.com/someone/their-project"
-tags = ["python"]
 role = "contributor"
 by = "someone"
 ```
@@ -265,7 +262,7 @@ Two folders appear when you run Hugo locally and are ignored by git: `public/` (
 
 ## Rules the site keeps
 
-- **No JavaScript.** Everything, including the theme switch, the fold-outs and the project filter, is HTML and CSS. The build on GitHub stops if a `<script>` element, an inline event handler (`onclick=` and the like) or a `javascript:` address ever turns up in a page. Writing *about* `<script>` is fine in a post's title, in `inline code` and in code blocks; typed bare in the body or the summary it counts as an HTML tag and stops the build.
+- **No JavaScript.** Everything, including the theme switch, the fold-outs and the axolotl, is HTML and CSS. The build on GitHub stops if a `<script>` element, an inline event handler (`onclick=` and the like) or a `javascript:` address ever turns up in a page. Writing *about* `<script>` is fine in a post's title, in `inline code` and in code blocks; typed bare in the body or the summary it counts as an HTML tag and stops the build.
 - **No third-party requests.** No web fonts, analytics, trackers, embeds or files loaded from other sites. Fonts are the ones already on the visitor's device. Pictures are served from this site.
 - **Styles live in one stylesheet.** No styles are written into the pages themselves, so the server can send a strict Content-Security-Policy (see `deploy/Caddyfile.example`) that tells browsers to refuse anything else.
 - **The server gets only finished files.** Source and settings stay on `main`; the server downloads the `site` branch.

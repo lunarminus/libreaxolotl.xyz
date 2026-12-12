@@ -1,47 +1,26 @@
 {{- /*
-  Project cards, with tag chips that dim the cards that do not match. The per-tag rules live in assets/css/filter.css.
+  Project cards, one per project in data/projects.toml. Each card links straight to its repository.
   Call it with (dict "level" N): the heading level of the cards' titles (3 under the home page's "Projects" heading, 2 on the Projects page).
 */ -}}
 {{- $level := .level | default 3 -}}
 {{- $projects := partial "project-data.html" . -}}
-{{- $tags := partialCached "project-tags.html" "tags" -}}
 {{- if not $projects }}
 <p class="empty">Nothing here yet.</p>
 {{- else }}
-<div class="filterable"{{ if $tags.list }} role="group" aria-label="Highlight projects by tag"{{ end }}>
-  {{- if $tags.list }}
-  <input class="cover" type="radio" name="tag" id="T0" checked>
-  {{- range $tags.list }}
-  <input class="cover" type="radio" name="tag" id="{{ .id }}">
-  {{- end }}
-  <div class="chips">
-    <i>show:</i>
-    <label for="T0">everything</label>
-    {{- range $tags.list }}
-    <label for="{{ .id }}">{{ .label }}</label>
+<ul class="cards{{ if lt (len $projects) 3 }} few{{ end }}">
+  {{- range $projects }}
+  <li class="card">
+    {{- if eq $level 2 }}
+    <h2><a href="{{ .url }}">{{ .name }}</a></h2>
+    {{- else }}
+    <h3><a href="{{ .url }}">{{ .name }}</a></h3>
     {{- end }}
-  </div>
-  {{- end }}
-  <ul class="cards{{ if lt (len $projects) 3 }} few{{ end }}">
-    {{- range $projects }}
-    {{- $classes := slice "card" -}}
-    {{- range .tags }}{{ with index $tags.ids (lower (strings.TrimSpace (string .))) }}{{ $classes = $classes | append . }}{{ end }}{{ end }}
-    <li class="{{ delimit ($classes | uniq) " " }}">
-      {{- if eq $level 2 }}
-      <h2><a href="{{ .url }}">{{ .name }}</a></h2>
-      {{- else }}
-      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
-      {{- end }}
-      {{- /* Someone else's project that the owner helped with. It is said in words, after the title, so the title (the link) still reads well on its own. */}}
-      {{- if eq .role "contributor" }}
-      <p class="credit">contributed to {{ with .by }}a project by {{ . }}{{ else }}someone else's project{{ end }}</p>
-      {{- end }}
-      <p>{{ .description }}</p>
-      {{- with .tags }}
-      <ul class="tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-      {{- end }}
-    </li>
+    {{- /* Someone else's project that the owner helped with. It is said in words, after the title, so the title (the link) still reads well on its own. */}}
+    {{- if eq .role "contributor" }}
+    <p class="credit">contributed to {{ with .by }}a project by {{ . }}{{ else }}someone else's project{{ end }}</p>
     {{- end }}
-  </ul>
-</div>
+    <p>{{ .description }}</p>
+  </li>
+  {{- end }}
+</ul>
 {{- end }}
