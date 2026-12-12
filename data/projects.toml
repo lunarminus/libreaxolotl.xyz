@@ -1,8 +1,24 @@
 # One [[project]] block per project. Every card links straight to its repository.
 # tags: short lowercase labels ("rust", "c++"); they become the filter chips above the cards.
+# role, by: only for a project you helped with but did not start. role = "contributor" marks it,
+#   by = "..." names whose project it is. Such cards say so and are listed after your own projects.
 
 [[project]]
 name = "libreaxolotl.xyz"
 description = "This website: plain HTML and CSS built with Hugo, no JavaScript."
 url = "https://github.com/lunarminus/libreaxolotl.xyz"
 tags = ["hugo", "html", "css"]
+
+[[project]]
+name = "grizzle-local-server"
+description = "A local, cloud-free OCPP server for Grizzl-E Connect and Duo EV chargers."
+url = "https://github.com/lunarminus/grizzle-local-server"
+tags = ["rust", "ocpp", "ev charging"]
+
+[[project]]
+name = "grizzl_e-for-HA"
+description = "A Home Assistant integration for Grizzl-E EV chargers."
+url = "https://github.com/mclare/grizzl_e-for-HA"
+tags = ["python", "home assistant", "ev charging"]
+role = "contributor"
+by = "mclare"

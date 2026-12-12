@@ -32,6 +32,10 @@
       {{- else }}
       <h3><a href="{{ .url }}">{{ .name }}</a></h3>
       {{- end }}
+      {{- /* Someone else's project that the owner helped with. It is said in words, after the title, so the title (the link) still reads well on its own. */}}
+      {{- if eq .role "contributor" }}
+      <p class="credit">contributed to {{ with .by }}a project by {{ . }}{{ else }}someone else's project{{ end }}</p>
+      {{- end }}
       <p>{{ .description }}</p>
       {{- with .tags }}
       <ul class="tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>

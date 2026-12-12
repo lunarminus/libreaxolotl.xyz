@@ -1,4 +1,20 @@
-{{- /* The list of projects from data/projects.toml (an empty list if there is none yet). */ -}}
-{{- $projects := slice -}}
-{{- with hugo.Data.projects }}{{ with .project }}{{ $projects = . }}{{ end }}{{ end -}}
-{{- return $projects -}}
+{{- /*
+  The list of projects from data/projects.toml (an empty list if there is none yet): the owner's own projects first,
+  then the ones the owner only contributed to, each group in the order of the file.
+  A contribution is a project with role = "contributor" (capitals make no difference); it comes back with exactly that
+  spelling, so the card template can test for it, and with the spaces around its "by" taken off (a "by" of nothing but
+  spaces counts as none). Any other role, or none, means the owner's own project. An own project has no use for "by",
+  so a block with "by" but without the role stops the build: most likely the role is misspelled, and somebody else's
+  project would be shown as the owner's.
+*/ -}}
+{{- $own := slice }}{{ $helped := slice -}}
+{{- with hugo.Data.projects }}{{ range .project -}}
+  {{- $by := "" }}{{ with .by }}{{ $by = strings.TrimSpace (print .) }}{{ end -}}
+  {{- if eq (lower (strings.TrimSpace (string (.role | default "")))) "contributor" -}}
+    {{- $helped = $helped | append (merge . (dict "role" "contributor" "by" $by)) -}}
+  {{- else -}}
+    {{- if $by }}{{ errorf "data/projects.toml: the project %q has by = %q but not role = \"contributor\", so it would be shown as your own. If you only helped with it, give its block the line role = \"contributor\" (check the spelling); if it is yours, take the by line out." (print .name) $by }}{{ end -}}
+    {{- $own = $own | append . -}}
+  {{- end -}}
+{{- end }}{{ end -}}
+{{- return ($own | append $helped) -}}

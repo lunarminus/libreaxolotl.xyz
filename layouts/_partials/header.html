@@ -16,7 +16,8 @@
       {{- end }}
     </ul>
   </nav>
-  {{- /* Swaps the day pond and the night pond for this page. The words inside are the checkbox's name, so it always says which pond is showing. */}}
+  {{- /* Swaps the day pond and the night pond for this page. The words inside are the checkbox's name, so it always says which pond is showing.
+         Both phrases are in the page: the stylesheet hides the one that does not apply, and keeps its room so nothing moves (see base.css). */}}
   <label class="pond-toggle">
     <input type="checkbox" id="pondSwitch" class="vh">
     <span class="track" aria-hidden="true"><span class="knob"></span></span>

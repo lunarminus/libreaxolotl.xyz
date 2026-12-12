@@ -122,6 +122,21 @@ tags = ["rust", "cli"]
 - `url` is the project's GitHub repository. The card on the site links straight to it; there are no separate project pages.
 - `tags` are short labels, by habit in lowercase (`"rust"`, `"c++"`, `"web audio"`). They become the chips above the cards: choosing one makes the projects without that tag step back. Capital letters make no difference (`"CSS"` and `"css"` are the same tag); otherwise a tag must be spelled the same on every project that shares it. The chips appear once there are at least two projects and at least two different tags.
 
+For a project you helped with but did not start, add two more lines to its block:
+
+```toml
+[[project]]
+name = "their-project"
+description = "One or two sentences about what it does."
+url = "https://github.com/someone/their-project"
+tags = ["python"]
+role = "contributor"
+by = "someone"
+```
+
+- `role = "contributor"` marks the project as somebody else's. Its card says so under the title ("contributed to a project by someone"), and it is listed after your own projects, wherever its block is in the file. Leave the line out for your own projects.
+- `by` is whose project it is: a name or a GitHub user name. Without it the card says "contributed to someone else's project". It belongs only with `role = "contributor"`: if a block has `by` but not that line (or the word is misspelled), the build stops and names the project, so that somebody else's project is never shown as yours.
+
 ## Social links
 
 The buttons under "Around the pond" are listed in `hugo.toml`, one block each:

@@ -69,7 +69,8 @@
 .chips label:active{transform:translateY(1px) scale(.95)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:1.5rem;list-style:none;margin:0;padding:0}
 .cards.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.5rem),1fr))}
-.card{position:relative;padding:1.35rem 1.3rem 1.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+/* a card is a column, so that its tags can sit at its bottom edge: cards that share a row then end alike, however long their text is */
+.card{position:relative;display:flex;flex-direction:column;padding:1.35rem 1.3rem 1.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
 .card:hover,.card:focus-within{transform:translateY(-4px)}
 .card:active{transform:translateY(-1px) scale(.985)}
 /* a card's title is an h3 under the home page's "Projects" heading and an h2 on the Projects page: same look */
@@ -80,7 +81,10 @@
 .card h2 a:focus-visible,.card h3 a:focus-visible{outline:none}
 .card h2 a:focus-visible::after,.card h3 a:focus-visible::after{outline:3px solid var(--pink-deep);outline-offset:3px}
 .card p{margin:0 0 .9rem;font-size:.95em;line-height:1.5}
+/* on a project the owner only contributed to: the line under the title that says so, and whose project it is */
+.card .credit{margin:-.2rem 0 .6rem;font-size:.85rem;line-height:1.4;font-style:italic;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.card .tags{margin-top:auto}
 .tags li{padding:.3rem .55rem;font:.72rem/1 var(--mono);border:1px dashed var(--green);border-radius:999px;color:var(--green);background:var(--card)}
 
 /* ---------- about / socials ---------- */

@@ -22,7 +22,7 @@
   --lit-a:226,100,140; --lit-b:79,115,85; --lit-c:178,62,104; --core:.78; --halo:.2; --swell:.7;
   --track:#cfe6ee; --knob:#f4c95d; --knob-x:0; --knob-shade:0 0 0 transparent;
   --stars:0; --stars-anim:none;
-  --day-only:block; --night-only:none;
+  --day-only:block; --night-only:none; --day-word:visible; --night-word:hidden;
   --code-bg:#fffdf6; --code-chip:rgba(45,43,63,.08);
   --syn-kw:#a8325e; --syn-str:#3f6a47; --syn-com:#5a5770; --syn-num:#8a4b08; --syn-fn:#3b4fa3; --syn-type:#1d6a73;
   --syn-del:#a12d2d; --syn-del-bg:rgba(161,45,45,.1); --syn-ins-bg:rgba(63,106,71,.13); --syn-mark:rgba(240,150,178,.3);
@@ -37,7 +37,7 @@
   --lit-a:242,155,182; --lit-b:169,205,164; --lit-c:243,217,139; --core:.95; --halo:.3; --swell:.72;
   --track:#2c3a5a; --knob:#f3ecd2; --knob-x:1.3rem; --knob-shade:-.3rem -.12rem 0 #b3afc4;
   --stars:1; --stars-anim:twinkle;
-  --day-only:none; --night-only:block;
+  --day-only:none; --night-only:block; --day-word:hidden; --night-word:visible;
   --code-bg:#131a27; --code-chip:rgba(239,232,214,.12);
   --syn-kw:#f7adc4; --syn-str:#a9cda4; --syn-com:#a7a4ba; --syn-num:#f3d98b; --syn-fn:#a9c4ff; --syn-type:#8fd6d2;
   --syn-del:#ff9c9c; --syn-del-bg:rgba(255,156,156,.13); --syn-ins-bg:rgba(169,205,164,.14); --syn-mark:rgba(242,155,182,.22);
