@@ -262,7 +262,7 @@ Two folders appear when you run Hugo locally and are ignored by git: `public/` (
 
 ## Rules the site keeps
 
-- **No JavaScript.** Everything, including the theme switch, the fold-outs and the axolotl, is HTML and CSS. The build on GitHub stops if a `<script>` element, an inline event handler (`onclick=` and the like) or a `javascript:` address ever turns up in a page. Writing *about* `<script>` is fine in a post's title, in `inline code` and in code blocks; typed bare in the body or the summary it counts as an HTML tag and stops the build.
+- **No JavaScript.** Everything, including the theme switch, the fold-outs and the axolotl's slow drift, is HTML and CSS. The build on GitHub stops if a `<script>` element, an inline event handler (`onclick=` and the like) or a `javascript:` address ever turns up in a page. Writing *about* `<script>` is fine in a post's title, in `inline code` and in code blocks; typed bare in the body or the summary it counts as an HTML tag and stops the build.
 - **No third-party requests.** No web fonts, analytics, trackers, embeds or files loaded from other sites. Fonts are the ones already on the visitor's device. Pictures are served from this site.
 - **Styles live in one stylesheet.** No styles are written into the pages themselves, so the server can send a strict Content-Security-Policy (see `deploy/Caddyfile.example`) that tells browsers to refuse anything else.
 - **The server gets only finished files.** Source and settings stay on `main`; the server downloads the `site` branch.
